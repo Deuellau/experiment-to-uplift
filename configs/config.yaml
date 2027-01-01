@@ -1,0 +1,51 @@
+seed: 42
+
+paths:
+  raw: data/raw/hillstrom.csv
+  processed: data/processed
+  figures: reports/figures
+
+columns:
+  arm: segment
+  control: "No E-Mail"
+  treatments: ["Mens E-Mail", "Womens E-Mail"]
+  # Pre-treatment only. These are the only columns allowed as model features.
+  features: [recency, history, history_segment, mens, womens, zip_code, newbie, channel]
+  # Post-treatment. Never use these as features.
+  outcomes: [visit, conversion, spend]
+
+ab_test:
+  alpha: 0.05
+  cuped_covariate: history
+
+sequential:
+  alpha: 0.05
+  n_sims: 2000
+  n_per_arm: 5000
+  n_looks: 10
+  method: obrien_fleming
+
+split:
+  test_size: 0.3
+
+uplift:
+  # Primary outcome for model/Qini validation; conversion is also evaluated for business impact.
+  target: visit
+  business_target: conversion
+  # "any_email" pools Mens + Womens vs control; or set to a single arm name (e.g. "Womens E-Mail").
+  treatment: any_email
+
+# Starting values, not tuned.
+lightgbm:
+  n_estimators: 200
+  learning_rate: 0.05
+  num_leaves: 15
+  min_child_samples: 200
+
+targeting:
+  top_fraction: 0.3
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment_name: uplift-experiments
+  registered_model_name: hillstrom-uplift

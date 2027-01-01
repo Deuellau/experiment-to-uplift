@@ -1,0 +1,27 @@
+# Data (keep the folders, not the files)
+data/raw/*
+data/processed/*
+!data/**/.gitkeep
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# MLflow
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Misc
+.DS_Store
+.env
+.vscode/
+.claude/settings.local.json
+AGENTS.md
